@@ -8,6 +8,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+<style>
+/* Styles for this page's sections live here so they work even if style.css is cached */
+[hidden] { display: none !important; }
+.progress-pill { display: inline-block; margin-left: 10px; background: #ff6c0c; color: #fff; font-size: .8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; vertical-align: 2px; }
+.win-pill { display: inline-block; margin-left: 6px; background: #14213a; color: #fff; font-size: .8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; vertical-align: 2px; }
+.phase { margin-top: 56px; }
+.phase__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 22px; border-bottom: 2px solid #14213a; }
+.phase__head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0; }
+.phase__head span { color: #4a5568; font-weight: 500; }
+.phase__intro { color: #4a5568; max-width: 64ch; margin: -8px 0 22px; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 24px; padding: 18px; background: #14213a; border-radius: 14px; color: #fff; }
+.feature video { width: 100%; max-height: 560px; border-radius: 10px; background: #000; }
+.feature__stat { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(3.4rem, 8vw, 5.5rem); line-height: .9; color: #ff6c0c; }
+.feature__label { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.6rem; margin: 6px 0 10px; }
+.feature p { color: #c9d2e0; margin: 0; max-width: 40ch; }
+.phase .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; align-items: start; }
+.phase .gallery img, .phase .gallery video { width: 100%; border-radius: 10px; }
+.phase .gallery video { background: #000; }
+.phase .gallery--shots img, .phase .gallery--shots video { aspect-ratio: 3 / 4; object-fit: cover; }
+.phase .gallery figure { margin: 0; }
+.phase .gallery figcaption { font-size: .93rem; color: #4a5568; margin-top: 8px; line-height: 1.4; }
+.phase .gallery .wide { grid-column: 1 / -1; }
+@media (max-width: 760px) { .feature { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
@@ -25,29 +49,55 @@
 <main class="detail">
   <div class="wrap">
     <a class="detail__back" href="../index.html#projects">Back to all projects</a>
-    <p class="detail__where">Caltech, October 2026 to March 2027 <span class="progress-pill">In Progress</span></p>
+    <p class="detail__where">Caltech, October 2026 to March 2027 <span class="progress-pill">In Progress</span><span class="win-pill">1st place, fall competition</span></p>
     <h1 class="detail__title">ME 72 Dredge Challenge</h1>
-    <ul class="tags"><li>ME 72 capstone</li><li>Three robots, $1,400</li><li>Electronics lead</li><li>Conveyor intake design</li><li>Competition: March 2027</li></ul>
+    <ul class="tags"><li>ME 72 capstone</li><li>Three robots, $1,400</li><li>Electronics lead</li><li>Welded aluminum waterjet boat</li><li>Competition: March 2027</li></ul>
   </div>
   <div class="wrap detail__intro">
-    <img class="detail__cover" data-zoom src="../images/me72-submerged-side.jpg" alt="Side view of the submerged robot's scooper and conveyor intake">
+    <img class="detail__cover" data-zoom src="../me72-final-robot.jpg" alt="Our finished welded aluminum boat after the fall competition">
     <div>
       <!-- ✏️ BLURB: the write-up for this project. Edit the paragraphs below. -->
-      <p>ME 72 is the capstone of Caltech's mechanical engineering program and a tradition that goes back more than four decades: every year, teams design and build robots from scratch and compete head-to-head on campus. This year's contest is the Dredge Challenge. My team has $1,400 to build three robots that recover floating and sunken golf balls from Caltech Hall Pond and deliver them to a dry dock on the walkway above. The competition is in March 2027.</p>
+      <p>ME 72 is the capstone of Caltech's mechanical engineering program and a tradition that goes back more than four decades: every year, teams design and build robots from scratch and compete head-to-head on campus. This year's contest is the Dredge Challenge. My team has $1,400 to build three robots that recover floating and sunken golf balls from Caltech Hall Pond and deliver them to a dry dock on the walkway above. The final competition is in March 2027.</p>
       <p>We split the job across three robots. Stuart is a surface boat with a welded aluminum hull, powered by a waterjet with a reverse bucket, that sweeps up floating balls with an angled conveyor. Kevin is a partially submerged, tread-driven robot that scoops sunken balls off the pond bottom and carries them up a conveyor. Bob is a crane robot on the walkway that uses a winch and basket to lift the collected balls out of the water and into the dry dock.</p>
-      <p>Since October, we've taken all three robots through a preliminary design review and a critical design review, which meant fully fleshing out the CAD, manufacturing plans, bill of materials, electrical schematics, and motor sizing. As one of the team's electronics leads, I've chosen components and laid out the power and control systems. I've also spent much of my time developing the conveyor mechanism that picks up the balls and building our early CAD models.</p>
-      <p>Next up is building, testing, and a lot of time in the pond. I'll keep updating this page as the robots come together.</p>
+      <p>We took all three robots through a preliminary design review and a critical design review, which meant fully fleshing out the CAD, manufacturing plans, bill of materials, electrical schematics, and motor sizing. As one of the team's electronics leads, I chose components and laid out the power and control systems, and I spent much of my time developing the conveyor mechanism that picks up the balls.</p>
+      <p>Then we built the boat. We welded the hull together from aluminum sheet, installed the waterjet drive and electronics, and tested it in the water. At the fall competition, it took first place: our mobility run was clocked at 21 seconds, more than twice as fast as every other team.</p>
+      <p>Next up is the full Dredge Challenge in March. I'll keep updating this page as the rest of the robots come together.</p>
     </div>
   </div>
-  <section class="wrap detail__media">
+
+  <!-- ===== PHASE 1: Fall competition ===== -->
+  <section class="wrap phase">
+    <div class="phase__head"><h2>Fall Competition</h2><span>1st place</span></div>
+    <div class="feature">
+      <video src="../me72-final-competition.mp4" poster="../me72-final-competition.jpg" controls playsinline preload="metadata" onerror="this.closest('figure, .feature').hidden=true"></video>
+      <div>
+        <div class="feature__stat">21 s</div>
+        <div class="feature__label">Winning mobility run</div>
+        <p>More than twice as fast as every other team.</p>
+      </div>
+    </div>
+    <div class="gallery gallery--shots">
+      <figure><img data-zoom src="../me72-waterjet-exterior.jpg" alt="The waterjet nozzle and reverse bucket on the stern" loading="lazy"><figcaption>The waterjet nozzle and reverse bucket on the stern of the welded hull.</figcaption></figure>
+      <figure><img data-zoom src="../me72-waterjet-interior.jpg" alt="Inside the hull: waterjet drive and electronics" loading="lazy"><figcaption>Inside the hull: the waterjet drive, ESC, servos, and control electronics.</figcaption></figure>
+      <figure><video src="../me72-welding.mp4" poster="../me72-welding.jpg" muted loop playsinline controls preload="metadata" onerror="this.closest('figure, .feature').hidden=true"></video><figcaption>Welding the final plate of the hull.</figcaption></figure>
+      <figure><video src="../me72-water-test.mp4" poster="../me72-water-test.jpg" muted loop playsinline controls preload="metadata" onerror="this.closest('figure, .feature').hidden=true"></video><figcaption>Water testing before the competition.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== PHASE 2: Design ===== -->
+  <section class="wrap phase">
+    <div class="phase__head"><h2>Design and Prototyping</h2><span>PDR and CDR, October 2026</span></div>
     <div class="gallery">
+      <figure><img data-zoom src="../images/me72-submerged-side.jpg" alt="Side view of the submerged robot's intake" loading="lazy"><figcaption>Side view of Kevin's intake: a servo-driven scooper feeds sunken balls onto the conveyor.</figcaption></figure>
       <figure><img data-zoom src="../images/me72-submerged-cad.jpg" alt="Early CAD of the submerged robot" loading="lazy"><figcaption>Early CAD of Kevin, our submerged robot, with its treads, intake, conveyor, and electronics tray.</figcaption></figure>
       <figure><img data-zoom src="../images/me72-surface-conveyor.jpg" alt="CAD of the surface boat's conveyor" loading="lazy"><figcaption>Stuart's angled conveyor, which scoops up floating balls as the boat moves forward.</figcaption></figure>
       <figure><img data-zoom src="../images/me72-crane.jpg" alt="CAD of the crane robot" loading="lazy"><figcaption>Bob, our crane robot, which winches a basket of balls out of the pond and into the dry dock.</figcaption></figure>
-      <figure class="wide"><img data-zoom src="../images/me72-surface-electrical.png" alt="Stuart's electrical schematic" loading="lazy" style="background:#fff"><figcaption>Stuart's power and control schematic: a 4S LiPo through a fused PDB to the waterjet ESC, conveyor motor controller, Arduino Mega, and servos.</figcaption></figure>
-      <figure class="doc"><p><strong>Dredge Challenge rules</strong></p><p>The official ME 72 competition rulebook for 2026–27.</p><a class="btn btn--primary" href="../docs/ME72_Dredge_Challenge_Rules.pdf" target="_blank" rel="noopener">Read the rules (PDF)</a></figure>
+      <figure class="wide"><img data-zoom src="../images/me72-surface-electrical.png" alt="Stuart's electrical schematic" loading="lazy" style="background:#fff"><figcaption>Stuart's original power and control schematic from the critical design review.</figcaption></figure>
+      <figure class="doc wide"><p><strong>Dredge Challenge rules</strong></p><p>The official ME 72 competition rulebook for 2026–27.</p><a class="btn btn--primary" href="../docs/ME72_Dredge_Challenge_Rules.pdf" target="_blank" rel="noopener">Read the rules (PDF)</a></figure>
     </div>
   </section>
+
+  <!-- ===== Past years ===== -->
   <section class="wrap detail__media history">
     <h2>ME 72 Through the Years</h2>
     <p>Curious what competition day actually looks like? Here's a look back at some past ME 72 contests, all the way back to 1991.</p>
