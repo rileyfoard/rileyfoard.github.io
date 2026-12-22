@@ -30,7 +30,11 @@
 .phase .gallery figure { margin: 0; }
 .phase .gallery figcaption { font-size: .93rem; color: #4a5568; margin-top: 8px; line-height: 1.4; }
 .phase .gallery .wide { grid-column: 1 / -1; }
-@media (max-width: 760px) { .feature { grid-template-columns: 1fr; } }
+.hero-run video { width: 100%; border-radius: 12px; background: #000; max-height: 640px; }
+.hero-run__stat { margin: 12px 0 0; color: #4a5568; font-size: 1rem; line-height: 1.4; }
+.hero-run__stat strong { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1; color: #ff6c0c; }
+.phase .gallery--shots { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .phase .gallery--shots { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -54,7 +58,11 @@
     <ul class="tags"><li>ME 72 capstone</li><li>Three robots, $1,400</li><li>Electronics lead</li><li>Welded aluminum waterjet boat</li><li>Competition: March 2027</li></ul>
   </div>
   <div class="wrap detail__intro">
-    <img class="detail__cover" data-zoom src="../me72-final-robot.jpg" alt="Our finished welded aluminum boat after the fall competition">
+    <div class="hero-run">
+      <video class="detail__cover" src="../me72-final-competition.mp4" poster="../me72-final-robot.jpg" controls playsinline preload="metadata"
+        onerror="this.outerHTML='&lt;img class=&quot;detail__cover&quot; data-zoom src=&quot;../me72-final-robot.jpg&quot; alt=&quot;Our finished welded aluminum boat&quot;&gt;'"></video>
+      <p class="hero-run__stat"><strong>21 s</strong> Our winning mobility run at the fall competition, more than twice as fast as every other team.</p>
+    </div>
     <div>
       <!-- ✏️ BLURB: the write-up for this project. Edit the paragraphs below. -->
       <p>ME 72 is the capstone of Caltech's mechanical engineering program and a tradition that goes back more than four decades: every year, teams design and build robots from scratch and compete head-to-head on campus. This year's contest is the Dredge Challenge. My team has $1,400 to build three robots that recover floating and sunken golf balls from Caltech Hall Pond and deliver them to a dry dock on the walkway above. The final competition is in March 2027.</p>
@@ -68,15 +76,8 @@
   <!-- ===== PHASE 1: Fall competition ===== -->
   <section class="wrap phase">
     <div class="phase__head"><h2>Fall Competition</h2><span>1st place</span></div>
-    <div class="feature">
-      <video src="../me72-final-competition.mp4" poster="../me72-final-competition.jpg" controls playsinline preload="metadata" onerror="this.closest('figure, .feature').hidden=true"></video>
-      <div>
-        <div class="feature__stat">21 s</div>
-        <div class="feature__label">Winning mobility run</div>
-        <p>More than twice as fast as every other team.</p>
-      </div>
-    </div>
     <div class="gallery gallery--shots">
+      <figure><img data-zoom src="../me72-final-robot.jpg" alt="The finished boat after the competition" loading="lazy"><figcaption>The finished boat, back in the shop after the competition.</figcaption></figure>
       <figure><img data-zoom src="../me72-waterjet-exterior.jpg" alt="The waterjet nozzle and reverse bucket on the stern" loading="lazy"><figcaption>The waterjet nozzle and reverse bucket on the stern of the welded hull.</figcaption></figure>
       <figure><img data-zoom src="../me72-waterjet-interior.jpg" alt="Inside the hull: waterjet drive and electronics" loading="lazy"><figcaption>Inside the hull: the waterjet drive, ESC, servos, and control electronics.</figcaption></figure>
       <figure><video src="../me72-welding.mp4" poster="../me72-welding.jpg" muted loop playsinline controls preload="metadata" onerror="this.closest('figure, .feature').hidden=true"></video><figcaption>Welding the final plate of the hull.</figcaption></figure>
